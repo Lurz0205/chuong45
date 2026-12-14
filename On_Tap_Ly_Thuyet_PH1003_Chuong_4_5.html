@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập PH1003 — Chương 4 &amp; 5 (30 Câu)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 17px;
+      line-height: 1.55;
+      color: #000000;
+      background: #ffffff;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    header {
+      border-bottom: 1.5px solid #000000;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 21px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+    }
+
+    .meta {
+      font-size: 15px;
+      font-style: italic;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      background: #ffffff;
+      border-bottom: 1px solid #000000;
+      padding: 8px 0;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+      z-index: 10;
+    }
+
+    .reset-btn {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 15px;
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #000000;
+      padding: 3px 12px;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    .note {
+      border: 1px solid #000000;
+      padding: 8px 12px;
+      margin-bottom: 20px;
+      font-size: 15.5px;
+    }
+
+    h2 {
+      font-size: 17px;
+      font-weight: bold;
+      text-transform: uppercase;
+      border-bottom: 1px solid #000000;
+      padding-bottom: 4px;
+      margin: 26px 0 16px;
+    }
+
+    .question {
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px dotted #999999;
+    }
+
+    .q-title {
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    .q-no {
+      font-weight: bold;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .opt-btn {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 16.5px;
+      line-height: 1.45;
+      color: #000000;
+      background: #ffffff;
+      border: 1px solid #cccccc;
+      padding: 7px 11px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      width: 100%;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: #000000;
+      background: #f5f5f5;
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-key {
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .opt-val {
+      flex: 1;
+    }
+
+    .opt-mark {
+      font-size: 14px;
+      font-weight: bold;
+      margin-left: 8px;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.is-correct {
+      border: 1.5px solid #000000;
+      background: #f2f2f2;
+      font-weight: bold;
+    }
+
+    .opt-btn.is-wrong {
+      border: 1px dashed #000000;
+      background: #ffffff;
+    }
+
+    .opt-btn.is-wrong .opt-val {
+      text-decoration: line-through;
+      color: #555555;
+    }
+
+    .opt-btn.is-muted {
+      border-color: #e5e5e5;
+      color: #666666;
+    }
+
+    .explanation {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-left: 2.5px solid #000000;
+      background: #fafafa;
+      font-size: 16px;
+    }
+
+    .exp-ans {
+      margin-bottom: 4px;
+    }
+
+    .exp-label {
+      margin-bottom: 4px;
+    }
+
+    .exp-item {
+      margin-bottom: 4px;
+      text-align: justify;
+    }
+
+    .exp-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .exp-key {
+      font-weight: bold;
+    }
+
+    .exp-short {
+      text-align: justify;
+    }
+
+    .katex {
+      font-size: 1.03em;
+    }
+
+    @media print {
+      .topbar {
+        display: none;
+      }
+      .question {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Trắc Nghiệm Lý Thuyết Vật Lý 1 (PH1003) — Chương 4 &amp; 5</h1>
+      <div class="meta">30 câu trọng tâm • Chọn trực tiếp phương án để kiểm tra đáp án và giải thích</div>
+    </header>
+
+    <div class="topbar">
+      <div id="status">Đã làm: 0/30 | Đúng: 0</div>
+      <button type="button" class="reset-btn" onclick="resetAll()">Làm lại</button>
+    </div>
+
+    <div class="note">
+      <strong>Quy ước áp dụng:</strong> Nguyên lý I viết dạng $\Delta U = A + Q$, trong đó $Q > 0$ là nhiệt lượng hệ nhận vào và $\delta A = -p\,dV$ ($A > 0$ là công hệ nhận vào).
+    </div>
+
+    <h2>Phần I. Chương 4 — Thuyết Động Học Phân Tử &amp; Chất Khí (Câu 1 – Câu 10)</h2>
+    
+    <div class="question" id="q-1" data-ans="B">
+      <div class="q-title"><span class="q-no">Câu 1.</span> Xét một khối khí lý tưởng chứa trong bình kín, thành bình dẫn nhiệt và không biến dạng. Phát biểu nào sau đây <strong>đúng</strong>?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(1, 'A')"><span class="opt-key">A.</span><span class="opt-val">Khối khí thuộc loại hệ cô lập do không thể thực hiện công cơ học.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(1, 'B')"><span class="opt-key">B.</span><span class="opt-val">Các thông số $(p, V, T)$ chỉ có giá trị xác định cho toàn khối khí ở trạng thái cân bằng.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(1, 'C')"><span class="opt-key">C.</span><span class="opt-val">Khi khí thoát nhanh qua lỗ thủng nhỏ, áp suất tại mọi điểm trong bình vẫn đồng nhất.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(1, 'D')"><span class="opt-key">D.</span><span class="opt-val">Bộ ba $(p, V, T)$ vẫn xác định đủ trạng thái hệ ngay cả khi khối lượng khí biến thiên.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-1" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> B</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Hệ cô lập không trao đổi cả chất lẫn năng lượng (công và nhiệt) với môi trường. Thành bình dẫn nhiệt nên hệ vẫn trao đổi nhiệt được; đây là hệ kín, không phải hệ cô lập.</div><div class="exp-item"><span class="exp-key">B.</span> Đúng. Chỉ khi ở trạng thái cân bằng nhiệt động, các thông số vĩ mô $(p, V, T)$ mới đồng đều tại mọi điểm trong hệ và không đổi theo thời gian, nên mới xác định duy nhất cho toàn khối khí.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Khí thoát nhanh qua lỗ thủng là quá trình không cân bằng, áp suất tại vùng gần lỗ thủng nhỏ hơn các vùng khác trong bình nên không đồng nhất.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Theo $pV = \dfrac{m}{M}RT$, trạng thái phụ thuộc vào lượng chất $n = \dfrac{m}{M}$. Khi khối lượng khí thay đổi, bộ ba $(p, V, T)$ không đủ để xác định trạng thái hệ.</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-2" data-ans="C">
+      <div class="q-title"><span class="q-no">Câu 2.</span> Đặc điểm nào sau đây chỉ thuộc về mô hình khí lý tưởng mà không đúng với khí thực?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(2, 'A')"><span class="opt-key">A.</span><span class="opt-val">Các phân tử chuyển động hỗn loạn không ngừng theo mọi phương.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(2, 'B')"><span class="opt-key">B.</span><span class="opt-val">Va chạm giữa các phân tử với thành bình tuân theo bảo toàn động lượng.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(2, 'C')"><span class="opt-key">C.</span><span class="opt-val">Bỏ qua lực tương tác giữa các phân tử khi chúng không va chạm nhau.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(2, 'D')"><span class="opt-key">D.</span><span class="opt-val">Động năng chuyển động nhiệt của phân tử tăng khi nhiệt độ tăng.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-2" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> C</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Chuyển động nhiệt hỗn loạn không ngừng là tính chất chung của mọi phân tử vật chất (cả khí lý tưởng và khí thực).</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Định luật bảo toàn động lượng là định luật cơ học tổng quát, đúng cho va chạm của cả khí thực lẫn khí lý tưởng.</div><div class="exp-item"><span class="exp-key">C.</span> Đúng. Khí lý tưởng bỏ qua thể tích riêng và lực tương tác ở xa giữa các phân tử (chỉ tương tác khi va chạm trực tiếp). Khí thực có lực tương tác phân tử (gây áp suất nội tại trong phương trình Van der Waals).</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Nhiệt độ tăng làm động năng chuyển động nhiệt tăng là đặc điểm đúng với cả khí thực và khí lý tưởng.</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-3" data-ans="D">
+      <div class="q-title"><span class="q-no">Câu 3.</span> Chọn phát biểu <strong>sai</strong> về thuyết động học phân tử và các định luật chất khí lý tưởng:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(3, 'A')"><span class="opt-key">A.</span><span class="opt-val">Các định luật đẳng nhiệt, đẳng áp, đẳng tích có thể suy ra từ thuyết động học phân tử.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(3, 'B')"><span class="opt-key">B.</span><span class="opt-val">Thể tích riêng của các phân tử khí lý tưởng được coi là không đáng kể so với thể tích bình.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(3, 'C')"><span class="opt-key">C.</span><span class="opt-val">Nội năng của một khối khí lý tưởng xác định là một hàm trạng thái chỉ phụ thuộc nhiệt độ.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(3, 'D')"><span class="opt-key">D.</span><span class="opt-val">Động năng tịnh tiến trung bình của phân tử phụ thuộc vào nhiệt độ, áp suất và thể tích khí.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-3" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> D</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Đúng (không chọn). Từ $p = \dfrac{2}{3}n_0\overline{W}_t$ và $\overline{W}_t = \dfrac{3}{2}k_BT$ suy ra $pV = nRT$, từ đó suy ra các định luật đẳng quá trình.</div><div class="exp-item"><span class="exp-key">B.</span> Đúng (không chọn). Đây là giả thiết xem các phân tử khí lý tưởng như các chất điểm.</div><div class="exp-item"><span class="exp-key">C.</span> Đúng (không chọn). Do bỏ qua thế năng tương tác phân tử, $U = \dfrac{i}{2}nRT$ chỉ phụ thuộc nhiệt độ tuyệt đối $T$.</div><div class="exp-item"><span class="exp-key">D.</span> Sai (đáp án cần chọn). Ta có $\overline{W}_t = \dfrac{3}{2}k_BT$, động năng tịnh tiến trung bình chỉ phụ thuộc duy nhất vào nhiệt độ tuyệt đối $T$, không phụ thuộc $p$ và $V$.</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-4" data-ans="A">
+      <div class="q-title"><span class="q-no">Câu 4.</span> Hai bình kín có cùng thể tích chứa khí lý tưởng $\text{He}$ và $\text{N}_2$ ở cùng áp suất $p$ và nhiệt độ $T$. Kết luận nào sau đây <strong>đúng</strong>?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(4, 'A')"><span class="opt-key">A.</span><span class="opt-val">Hai bình có cùng mật độ phân tử và cùng động năng tịnh tiến trung bình.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(4, 'B')"><span class="opt-key">B.</span><span class="opt-val">Hai bình có cùng khối lượng riêng và cùng mật độ phân tử khí.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(4, 'C')"><span class="opt-key">C.</span><span class="opt-val">Hai bình có cùng vận tốc căn quân phương và cùng áp suất riêng phần.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(4, 'D')"><span class="opt-key">D.</span><span class="opt-val">Hai bình có cùng nội năng toàn phần và cùng số mol phân tử khí.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-4" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> A</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Đúng. Mật độ phân tử $n_0 = \dfrac{p}{k_BT}$ và động năng tịnh tiến trung bình $\overline{W}_t = \dfrac{3}{2}k_BT$ chỉ phụ thuộc $p, T$ nên bằng nhau ở cả hai bình.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Khối lượng riêng $\rho = \dfrac{pM}{RT}$ tỉ lệ với khối lượng mol $M$. Vì $M_{\text{He}} = 4\text{ g/mol} \neq M_{\text{N}_2} = 28\text{ g/mol}$ nên khối lượng riêng khác nhau.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Vận tốc căn quân phương $v_c = \sqrt{\dfrac{3RT}{M}}$ tỉ lệ nghịch với $\sqrt{M}$, do đó $v_{c(\text{He})} > v_{c(\text{N}_2)}$.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Dù số mol $n = \dfrac{pV}{RT}$ bằng nhau, nội năng $U = \dfrac{i}{2}nRT = \dfrac{i}{2}pV$ phụ thuộc số bậc tự do $i$ ($\text{He}$ có $i=3$, $\text{N}_2$ có $i=5$), nên $U_{\text{N}_2} > U_{\text{He}}$.</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-5" data-ans="C">
+      <div class="q-title"><span class="q-no">Câu 5.</span> Nhận định nào sau đây phản ánh <strong>đúng</strong> bản chất vật lý của nhiệt độ tuyệt đối $T$ đối với khí lý tưởng?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(5, 'A')"><span class="opt-key">A.</span><span class="opt-val">Tỉ lệ thuận với vận tốc căn quân phương của các phân tử trong khối khí.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(5, 'B')"><span class="opt-key">B.</span><span class="opt-val">Ở cùng nhiệt độ $T$, phân tử đa nguyên tử có động năng tịnh tiến lớn hơn đơn nguyên tử.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(5, 'C')"><span class="opt-key">C.</span><span class="opt-val">Là số đo động năng tịnh tiến trung bình của phân tử, không phụ thuộc bản chất khí.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(5, 'D')"><span class="opt-key">D.</span><span class="opt-val">Tại $T = 0\text{ K}$, áp suất và khối lượng riêng của khí trong bình kín đều triệt tiêu.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-5" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> C</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Từ $v_c = \sqrt{\dfrac{3RT}{M}}$ suy ra $T$ tỉ lệ thuận với $v_c^2$, không tỉ lệ thuận bậc nhất với $v_c$.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Mọi phân tử khí lý tưởng đều có đúng $3$ bậc tự do tịnh tiến nên $\overline{W}_t = \dfrac{3}{2}k_BT$ bằng nhau ở cùng nhiệt độ $T$.</div><div class="exp-item"><span class="exp-key">C.</span> Đúng. Hệ thức $\overline{W}_t = \dfrac{3}{2}k_BT$ cho thấy $T$ là thước đo trực tiếp động năng tịnh tiến trung bình của một phân tử, độc lập với khối lượng mol và cấu tạo phân tử.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Trong bình kín ($m, V$ không đổi), khối lượng riêng $\rho = m/V$ là hằng số khác $0$, không triệt tiêu khi $T \to 0\text{ K}$.</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-6" data-ans="B">
+      <div class="q-title"><span class="q-no">Câu 6.</span> Ở nhiệt độ phòng, truyền nhiệt cho một khối khí lý tưởng lưỡng nguyên tử ($\text{O}_2$) để làm tăng nhiệt độ. Tỉ số giữa độ tăng động năng quay và độ tăng động năng tịnh tiến của khối khí bằng:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(6, 'A')"><span class="opt-key">A.</span><span class="opt-val">$\dfrac{2}{5}$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(6, 'B')"><span class="opt-key">B.</span><span class="opt-val">$\dfrac{2}{3}$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(6, 'C')"><span class="opt-key">C.</span><span class="opt-val">$\dfrac{3}{5}$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(6, 'D')"><span class="opt-key">D.</span><span class="opt-val">$1$.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-6" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> B</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-short">Phân tử khí lưỡng nguyên tử ở nhiệt độ phòng có $i = 5$ bậc tự do, gồm $i_{\text{tịnh tiến}} = 3$ và $i_{\text{quay}} = 2$. Theo định luật phân bố đều năng lượng theo bậc tự do: $\dfrac{\Delta W_{\text{quay}}}{\Delta W_{\text{tịnh tiến}}} = \dfrac{\frac{2}{2}nR\Delta T}{\frac{3}{2}nR\Delta T} = \dfrac{2}{3}$. (Tránh nhầm với $\dfrac{2}{5}$ là tỉ số giữa động năng quay và tổng nội năng).</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-7" data-ans="D">
+      <div class="q-title"><span class="q-no">Câu 7.</span> Một lượng khí lý tưởng biến đổi từ trạng thái $(1)$ sang trạng thái $(2)$ theo hai quá trình khác nhau trên đồ thị $(p, V)$, có cùng nhiệt độ đầu $T_1$ và nhiệt độ cuối $T_2$. Độ biến thiên nội năng $\Delta U$ của khí trên hai quá trình này:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(7, 'A')"><span class="opt-key">A.</span><span class="opt-val">lớn hơn trên quá trình có diện tích giới hạn dưới đường cong lớn hơn.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(7, 'B')"><span class="opt-key">B.</span><span class="opt-val">lớn hơn trên quá trình đi qua miền có áp suất trung bình cao hơn.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(7, 'C')"><span class="opt-key">C.</span><span class="opt-val">chỉ bằng nhau khi cả hai quá trình đều là quá trình thuận nghịch.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(7, 'D')"><span class="opt-key">D.</span><span class="opt-val">luôn bằng nhau dù hai quá trình là thuận nghịch hay bất thuận nghịch.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-7" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> D</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Diện tích dưới đường cong trên giản đồ $(p, V)$ biểu diễn độ lớn công cơ học $|A|$, không quyết định $\Delta U$.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Nội năng khí lý tưởng không có thế năng tương tác nên không phụ thuộc áp suất hay thể tích.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Nội năng $U$ là hàm trạng thái nên $\Delta U = U_2 - U_1$ không phụ thuộc quá trình là thuận nghịch hay bất thuận nghịch.</div><div class="exp-item"><span class="exp-key">D.</span> Đúng. Với khí lý tưởng xác định, $\Delta U = \dfrac{i}{2}nR(T_2 - T_1)$ chỉ phụ thuộc nhiệt độ đầu và cuối.</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-8" data-ans="A">
+      <div class="q-title"><span class="q-no">Câu 8.</span> Trên giản đồ $(p, T)$, hai đường đẳng tích ứng với thể tích $V_1$ và $V_2$ của cùng một khối khí lý tưởng là hai đoạn thẳng kéo dài qua gốc tọa độ. Nếu đường $V_1$ nằm phía trên đường $V_2$ thì:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(8, 'A')"><span class="opt-key">A.</span><span class="opt-val">$V_1 < V_2$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(8, 'B')"><span class="opt-key">B.</span><span class="opt-val">$V_1 > V_2$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(8, 'C')"><span class="opt-key">C.</span><span class="opt-val">$V_1 = V_2$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(8, 'D')"><span class="opt-key">D.</span><span class="opt-val">không so sánh được.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-8" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> A</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-short">Từ phương trình trạng thái $p = \left(\dfrac{nR}{V}\right)T$, hệ số góc của đường đẳng tích trên đồ thị $(p, T)$ là $k = \dfrac{nR}{V}$ (tỉ lệ nghịch với $V$). Đường $V_1$ nằm trên đường $V_2$ nên $k_1 > k_2 \Rightarrow V_1 < V_2$.</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-9" data-ans="B">
+      <div class="q-title"><span class="q-no">Câu 9.</span> Một bình cứng chia làm hai ngăn bởi vách ngăn cố định: ngăn 1 chứa $n_1$ mol khí đơn nguyên tử, ngăn 2 chứa $n_2$ mol khí lưỡng nguyên tử ở cùng áp suất $p$ và nhiệt độ $T$. Sau khi rút vách ngăn để hai khí trộn đều ở nhiệt độ $T$, đại lượng nào sau đây <strong>thay đổi</strong>?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(9, 'A')"><span class="opt-key">A.</span><span class="opt-val">Áp suất toàn phần của khí trong bình.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(9, 'B')"><span class="opt-key">B.</span><span class="opt-val">Áp suất riêng phần của từng chất khí.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(9, 'C')"><span class="opt-key">C.</span><span class="opt-val">Tổng nội năng của cả hai khối khí.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(9, 'D')"><span class="opt-key">D.</span><span class="opt-val">Động năng tịnh tiến trung bình mỗi phân tử.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-9" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> B</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Ban đầu $V_1 = \dfrac{n_1RT}{p}$ và $V_2 = \dfrac{n_2RT}{p}$. Sau khi rút vách, $V = V_1 + V_2 = \dfrac{(n_1+n_2)RT}{p}$ nên áp suất toàn phần $p_{\text{mới}} = \dfrac{(n_1+n_2)RT}{V} = p$ không đổi.</div><div class="exp-item"><span class="exp-key">B.</span> Đúng. Sau khi rút vách, mỗi khí chiếm toàn bộ thể tích $V = V_1 + V_2$ lớn hơn thể tích ngăn ban đầu ở cùng nhiệt độ $T$, nên áp suất riêng phần mỗi khí giảm xuống: $p_1 = p\dfrac{V_1}{V} < p$ và $p_2 = p\dfrac{V_2}{V} < p$.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Nhiệt độ $T$ giữ nguyên nên tổng nội năng $U = \dfrac{3}{2}n_1RT + \dfrac{5}{2}n_2RT$ không đổi.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Động năng tịnh tiến trung bình $\overline{W}_t = \dfrac{3}{2}k_BT$ chỉ phụ thuộc $T$ nên không đổi.</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-10" data-ans="C">
+      <div class="q-title"><span class="q-no">Câu 10.</span> Xét hai khối khí lý tưởng $\text{H}_2$ ($M = 2\text{ g/mol}$) và $\text{O}_2$ ($M = 32\text{ g/mol}$) ở cùng nhiệt độ tuyệt đối $T$. Tỉ số vận tốc căn quân phương $\dfrac{v_{c(\text{H}_2)}}{v_{c(\text{O}_2)}}$ bằng:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(10, 'A')"><span class="opt-key">A.</span><span class="opt-val">$16$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(10, 'B')"><span class="opt-key">B.</span><span class="opt-val">$8$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(10, 'C')"><span class="opt-key">C.</span><span class="opt-val">$4$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(10, 'D')"><span class="opt-key">D.</span><span class="opt-val">$\dfrac{1}{4}$.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-10" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> C</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-short">Ta có $v_c = \sqrt{\dfrac{3RT}{M}}$. Ở cùng nhiệt độ $T$: $\dfrac{v_{c(\text{H}_2)}}{v_{c(\text{O}_2)}} = \sqrt{\dfrac{M_{\text{O}_2}}{M_{\text{H}_2}}} = \sqrt{\dfrac{32}{2}} = 4$.</div></div>
+      </div>
+    </div>
+    
+
+    <h2>Phần II. Chương 5 — Các Nguyên Lý Nhiệt Động Lực Học &amp; Entropy (Câu 11 – Câu 30)</h2>
+    
+    <div class="question" id="q-11" data-ans="D">
+      <div class="q-title"><span class="q-no">Câu 11.</span> Đối với một hệ nhiệt động biến đổi giữa hai trạng thái cân bằng, cặp đại lượng nào sau đây đều là <strong>hàm trạng thái</strong>?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(11, 'A')"><span class="opt-key">A.</span><span class="opt-val">Nội năng $U$ và nhiệt lượng $Q$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(11, 'B')"><span class="opt-key">B.</span><span class="opt-val">Công $A$ và nhiệt lượng $Q$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(11, 'C')"><span class="opt-key">C.</span><span class="opt-val">Entropy $S$ và công $A$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(11, 'D')"><span class="opt-key">D.</span><span class="opt-val">Nội năng $U$ và entropy $S$.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-11" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> D</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-short">Nội năng $U$ và Entropy $S$ là các hàm trạng thái (vi phân $dU, dS$ là vi phân toàn phần, độ biến thiên chỉ phụ thuộc trạng thái đầu và cuối). Công $A$ và nhiệt lượng $Q$ là hàm quá trình (phụ thuộc đường biến đổi).</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-12" data-ans="C">
+      <div class="q-title"><span class="q-no">Câu 12.</span> Khi một khối khí lý tưởng thực hiện chu trình kín theo chiều <strong>ngược kim đồng hồ</strong> trên giản đồ $(p, V)$ thì sau một chu trình:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(12, 'A')"><span class="opt-key">A.</span><span class="opt-val">$\Delta U = 0$, $A < 0$, $Q > 0$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(12, 'B')"><span class="opt-key">B.</span><span class="opt-val">$\Delta U = 0$, $A = 0$, $Q = 0$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(12, 'C')"><span class="opt-key">C.</span><span class="opt-val">$\Delta U = 0$, $A > 0$, $Q < 0$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(12, 'D')"><span class="opt-key">D.</span><span class="opt-val">$\Delta U > 0$, $A > 0$, $Q > 0$.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-12" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> C</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-short">Chu trình kín có $\Delta U = 0$. Theo quy ước $\delta A = -p\,dV$, chiều ngược kim đồng hồ trên đồ thị $(p, V)$ có đường nén nằm trên đường giãn nở nên khí nhận công tổng cộng ($A > 0$). Từ $\Delta U = A + Q = 0$ suy ra $Q = -A < 0$ (tỏa nhiệt).</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-13" data-ans="A">
+      <div class="q-title"><span class="q-no">Câu 13.</span> Chọn phát biểu <strong>đúng</strong> khi so sánh bản chất của công ($A$) và nhiệt lượng ($Q$) trong nhiệt động lực học:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(13, 'A')"><span class="opt-key">A.</span><span class="opt-val">Công gắn với sự dịch chuyển vĩ mô, còn nhiệt gắn với chuyển động hỗn loạn vi mô.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(13, 'B')"><span class="opt-key">B.</span><span class="opt-val">Mọi quá trình hệ nhận nhiệt lượng ($Q > 0$) đều làm nhiệt độ của hệ tăng lên.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(13, 'C')"><span class="opt-key">C.</span><span class="opt-val">Trong hệ cô lập gồm hai vật trao đổi nhiệt, nội năng của từng vật được bảo toàn.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(13, 'D')"><span class="opt-key">D.</span><span class="opt-val">Công và nhiệt là hai thành phần năng lượng dự trữ sẵn bên trong trạng thái của hệ.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-13" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> A</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Đúng. Công là hình thức truyền năng lượng gắn với chuyển động vĩ mô có trật tự dưới tác dụng của lực, còn nhiệt là truyền năng lượng trực tiếp thông qua chuyển động hỗn loạn vi mô của các phân tử.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Khi khí lý tưởng giãn nở đẳng nhiệt hoặc chất đang chuyển pha (nóng chảy, hóa hơi), hệ nhận nhiệt ($Q > 0$) nhưng nhiệt độ không tăng.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Trong hệ cô lập gồm hai vật trao đổi nhiệt, tổng nội năng của cả hệ mới bảo toàn ($\Delta U_1 + \Delta U_2 = 0$); nội năng từng vật riêng lẻ thay đổi.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Công và nhiệt không dự trữ trong hệ mà chỉ xuất hiện trong quá trình truyền năng lượng; năng lượng dự trữ bên trong hệ là nội năng $U$.</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-14" data-ans="B">
+      <div class="q-title"><span class="q-no">Câu 14.</span> Đối với khí lý tưởng, nguyên nhân làm cho nhiệt dung mol đẳng áp $C_P$ luôn lớn hơn nhiệt dung mol đẳng tích $C_V$ một lượng bằng $R$ là do khi đun nóng đẳng áp:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(14, 'A')"><span class="opt-key">A.</span><span class="opt-val">số bậc tự do hiệu dụng của phân tử khí tăng thêm $2$ bậc.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(14, 'B')"><span class="opt-key">B.</span><span class="opt-val">khí vừa tăng nội năng vừa sinh công giãn nở chống áp suất ngoài.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(14, 'C')"><span class="opt-key">C.</span><span class="opt-val">thế năng tương tác giữa các phân tử khí tăng lên theo nhiệt độ.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(14, 'D')"><span class="opt-key">D.</span><span class="opt-val">nội năng khí tăng nhanh hơn so với đẳng tích ở cùng độ tăng $T$.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-14" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> B</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Số bậc tự do $i$ phụ thuộc cấu tạo phân tử, không tăng thêm do thay đổi quá trình từ đẳng tích sang đẳng áp.</div><div class="exp-item"><span class="exp-key">B.</span> Đúng. Để tăng nhiệt độ $1\text{ mol}$ khí thêm $1\text{ K}$: đẳng tích chỉ cần nhiệt làm tăng nội năng ($Q_V = C_V$); đẳng áp cần nhiệt làm tăng nội năng bằng đúng $C_V$ cộng thêm phần nhiệt để sinh công giãn nở $|A| = p\Delta V = R$, nên $C_P = C_V + R$.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Khí lý tưởng bỏ qua hoàn toàn thế năng tương tác giữa các phân tử.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Với cùng độ tăng nhiệt độ $\Delta T$, độ tăng nội năng $\Delta U = C_V\Delta T$ ở hai quá trình là hoàn toàn bằng nhau.</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-15" data-ans="D">
+      <div class="q-title"><span class="q-no">Câu 15.</span> Một khối khí lý tưởng thực hiện quá trình <strong>nén đoạn nhiệt</strong> thuận nghịch. Dấu của các đại lượng nhiệt động trong quá trình này là:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(15, 'A')"><span class="opt-key">A.</span><span class="opt-val">$Q = 0$, $A < 0$, $\Delta U < 0$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(15, 'B')"><span class="opt-key">B.</span><span class="opt-val">$Q < 0$, $A > 0$, $\Delta U > 0$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(15, 'C')"><span class="opt-key">C.</span><span class="opt-val">$Q = 0$, $A > 0$, $\Delta U = 0$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(15, 'D')"><span class="opt-key">D.</span><span class="opt-val">$Q = 0$, $A > 0$, $\Delta U > 0$.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-15" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> D</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-short">Quá trình đoạn nhiệt nên $Q = 0$. Khi nén, $dV < 0 \Rightarrow \delta A = -p\,dV > 0 \Rightarrow A > 0$ (khí nhận công). Theo Nguyên lý I: $\Delta U = A + Q = A > 0$ (nội năng và nhiệt độ tăng).</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-16" data-ans="A">
+      <div class="q-title"><span class="q-no">Câu 16.</span> Trên giản đồ $(p, V)$, từ cùng trạng thái $(p_0, V_0)$, cho một khối khí lý tưởng thực hiện hai quá trình giãn nở thuận nghịch: một đẳng nhiệt và một đoạn nhiệt. Tại điểm $(p_0, V_0)$, tỉ số độ dốc $\dfrac{(dp/dV)_{\text{đoạn nhiệt}}}{(dp/dV)_{\text{đẳng nhiệt}}}$ bằng:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(16, 'A')"><span class="opt-key">A.</span><span class="opt-val">$\gamma$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(16, 'B')"><span class="opt-key">B.</span><span class="opt-val">$\dfrac{1}{\gamma}$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(16, 'C')"><span class="opt-key">C.</span><span class="opt-val">$\gamma - 1$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(16, 'D')"><span class="opt-key">D.</span><span class="opt-val">$1$.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-16" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> A</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-short">Đẳng nhiệt ($pV = \text{const}$) cho $\left(\dfrac{dp}{dV}\right)_{\text{đẳng nhiệt}} = -\dfrac{p_0}{V_0}$. Đoạn nhiệt ($pV^\gamma = \text{const}$) cho $\left(\dfrac{dp}{dV}\right)_{\text{đoạn nhiệt}} = -\gamma\dfrac{p_0}{V_0}$. Do đó tỉ số độ dốc bằng $\gamma$.</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-17" data-ans="C">
+      <div class="q-title"><span class="q-no">Câu 17.</span> Một bình cứng cách nhiệt chia làm hai ngăn: ngăn trái chứa khí lý tưởng ở nhiệt độ $T_0$, ngăn phải là chân không. Khi phá bỏ vách ngăn để khí tự giãn nở chiếm đầy cả bình và đạt cân bằng mới, phát biểu nào sau đây <strong>sai</strong>?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(17, 'A')"><span class="opt-key">A.</span><span class="opt-val">Nhiệt độ cuối cùng của khối khí vẫn bằng $T_0$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(17, 'B')"><span class="opt-key">B.</span><span class="opt-val">Công khí thực hiện và nhiệt trao đổi đều bằng $0$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(17, 'C')"><span class="opt-key">C.</span><span class="opt-val">Quá trình này là một đường đẳng nhiệt trên giản đồ $(p, V)$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(17, 'D')"><span class="opt-key">D.</span><span class="opt-val">Entropy của khối khí tăng lên so với trạng thái ban đầu.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-17" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> C</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Đúng (không chọn). Do $Q = 0$ và $A = 0 \Rightarrow \Delta U = 0$, mà khí lý tưởng có nội năng chỉ phụ thuộc $T$ nên $T_{\text{cuối}} = T_0$.</div><div class="exp-item"><span class="exp-key">B.</span> Đúng (không chọn). Bình cách nhiệt nên $Q = 0$; khí giãn nở vào chân không không chống lại áp suất ngoài nên $A = 0$.</div><div class="exp-item"><span class="exp-key">C.</span> Sai (đáp án cần chọn). Dù nhiệt độ đầu và cuối bằng nhau, đây là quá trình bất thuận nghịch diễn ra nhanh qua các trạng thái không cân bằng nên không thể biểu diễn bằng một đường cong liên tục trên giản đồ $(p, V)$.</div><div class="exp-item"><span class="exp-key">D.</span> Đúng (không chọn). Chọn quá trình đẳng nhiệt thuận nghịch tưởng tượng nối hai trạng thái đầu – cuối cho $\Delta S = nR\ln\dfrac{V_2}{V_1} > 0$.</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-18" data-ans="B">
+      <div class="q-title"><span class="q-no">Câu 18.</span> Chọn phát biểu <strong>sai</strong> về các quá trình nhiệt động của khí lý tưởng và ứng dụng thực tế:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(18, 'A')"><span class="opt-key">A.</span><span class="opt-val">Trong quá trình đẳng nhiệt thuận nghịch, toàn bộ nhiệt khí nhận biến thành công giãn nở.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(18, 'B')"><span class="opt-key">B.</span><span class="opt-val">Khí lý tưởng giãn nở trong mọi trường hợp đều thực hiện công cơ học ra ngoài.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(18, 'C')"><span class="opt-key">C.</span><span class="opt-val">Quá trình đoạn nhiệt là cơ sở quan trọng trong chu trình hoạt động của máy lạnh.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(18, 'D')"><span class="opt-key">D.</span><span class="opt-val">Trong quá trình đẳng tích, toàn bộ nhiệt lượng khí nhận vào chỉ làm tăng nội năng.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-18" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> B</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Đúng (không chọn). Đẳng nhiệt nên $\Delta U = 0 \Rightarrow Q = -A = A_{\text{sinh}}$.</div><div class="exp-item"><span class="exp-key">B.</span> Sai (đáp án cần chọn). Khi khí giãn nở tự do vào chân không, thể tích tăng nhưng áp suất ngoài bằng $0$ nên khí không sinh công ($A = 0$). Công thức $A = -\int p\,dV$ chỉ dùng cho quá trình cân bằng.</div><div class="exp-item"><span class="exp-key">C.</span> Đúng (không chọn). Máy lạnh dùng quá trình nén và giãn đoạn nhiệt để thay đổi nhiệt độ tác nhân giữa hai nguồn nóng – lạnh.</div><div class="exp-item"><span class="exp-key">D.</span> Đúng (không chọn). Đẳng tích có $dV = 0 \Rightarrow A = 0 \Rightarrow \Delta U = Q$.</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-19" data-ans="D">
+      <div class="q-title"><span class="q-no">Câu 19.</span> Điểm hạn chế cơ bản của Nguyên lý I Nhiệt động lực học được bổ sung bởi Nguyên lý II là Nguyên lý I không cho biết:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(19, 'A')"><span class="opt-key">A.</span><span class="opt-val">sự bảo toàn năng lượng trong các quá trình chuyển pha.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(19, 'B')"><span class="opt-key">B.</span><span class="opt-val">mối liên hệ định lượng giữa công cơ học và nhiệt lượng.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(19, 'C')"><span class="opt-key">C.</span><span class="opt-val">tính đúng đắn của định luật bảo toàn trong quá trình bất thuận nghịch.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(19, 'D')"><span class="opt-key">D.</span><span class="opt-val">chiều tự diễn biến của quá trình và giới hạn hiệu suất nhiệt.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-19" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> D</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Nguyên lý I vẫn áp dụng đầy đủ cho các quá trình chuyển pha (nóng chảy, hóa hơi...).</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Chính Nguyên lý I thiết lập mối quan hệ định lượng tương đương giữa công và nhiệt qua $\Delta U = A + Q$.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Định luật bảo toàn năng lượng (Nguyên lý I) đúng cho cả quá trình thuận nghịch và bất thuận nghịch.</div><div class="exp-item"><span class="exp-key">D.</span> Đúng. Nguyên lý I chỉ bảo toàn về mặt lượng, không chỉ ra chiều tự diễn biến của hiện tượng tự nhiên và không đặt ra giới hạn hiệu suất chuyển hóa nhiệt thành công.</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-20" data-ans="B">
+      <div class="q-title"><span class="q-no">Câu 20.</span> Nội dung nào sau đây diễn đạt <strong>đúng</strong> phát biểu của Thomson–Kelvin về Nguyên lý II Nhiệt động lực học?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(20, 'A')"><span class="opt-key">A.</span><span class="opt-val">Không thể chế tạo máy tuần hoàn sinh công mà không tiêu thụ năng lượng.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(20, 'B')"><span class="opt-key">B.</span><span class="opt-val">Không thể chế tạo động cơ tuần hoàn biến toàn bộ nhiệt từ một nguồn thành công.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(20, 'C')"><span class="opt-key">C.</span><span class="opt-val">Trong một quá trình đơn lẻ, không thể biến toàn bộ nhiệt nhận vào thành công.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(20, 'D')"><span class="opt-key">D.</span><span class="opt-val">Nhiệt không bao giờ truyền từ vật lạnh sang vật nóng trong mọi điều kiện.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-20" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> B</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Đây là phát biểu về việc không tồn tại động cơ vĩnh cửu loại I (hệ quả của Nguyên lý I).</div><div class="exp-item"><span class="exp-key">B.</span> Đúng. Thomson–Kelvin khẳng định không thể chế tạo động cơ hoạt động tuần hoàn biến hoàn toàn nhiệt lượng lấy từ một nguồn nhiệt duy nhất thành công cơ học mà không gây biến đổi nào khác cho môi trường.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Trong một quá trình đơn lẻ (không tuần hoàn) như giãn nở đẳng nhiệt thuận nghịch, toàn bộ nhiệt nhận vào có thể biến thành công nhưng trạng thái hệ đã thay đổi.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Nhiệt vẫn truyền được từ vật lạnh sang vật nóng nếu có ngoại lực sinh công (ví dụ máy lạnh). Clausius chỉ nói nhiệt không thể tự động truyền như vậy.</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-21" data-ans="A">
+      <div class="q-title"><span class="q-no">Câu 21.</span> Hai động cơ nhiệt hoạt động theo chu trình Carnot thuận nghịch giữa cùng hai nguồn $T_1$ và $T_2$. Động cơ 1 dùng khí đơn nguyên tử ($\gamma = 5/3$), động cơ 2 dùng khí lưỡng nguyên tử ($\gamma = 7/5$). So sánh hiệu suất $\eta_1$ và $\eta_2$ của hai động cơ:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(21, 'A')"><span class="opt-key">A.</span><span class="opt-val">$\eta_1 = \eta_2$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(21, 'B')"><span class="opt-key">B.</span><span class="opt-val">$\eta_1 > \eta_2$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(21, 'C')"><span class="opt-key">C.</span><span class="opt-val">$\eta_1 < \eta_2$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(21, 'D')"><span class="opt-key">D.</span><span class="opt-val">$\eta_1 = \eta_2$ chỉ khi nhận cùng nhiệt lượng $Q_1$.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-21" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> A</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-short">Theo định lý Carnot, hiệu suất chu trình Carnot thuận nghịch $\eta_C = 1 - \dfrac{T_2}{T_1}$ chỉ phụ thuộc vào nhiệt độ tuyệt đối của hai nguồn nhiệt, hoàn toàn không phụ thuộc vào bản chất tác nhân ($\gamma, i$) hay lượng nhiệt $Q_1$. Suy ra $\eta_1 = \eta_2$.</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-22" data-ans="C">
+      <div class="q-title"><span class="q-no">Câu 22.</span> Một động cơ Carnot thuận nghịch làm việc giữa nguồn nóng $T_1$ và nguồn lạnh $T_2$. Nếu chỉ được phép điều chỉnh một nguồn đi cùng một lượng nhỏ $\Delta T > 0$, phương án nào làm hiệu suất động cơ tăng nhiều nhất?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(22, 'A')"><span class="opt-key">A.</span><span class="opt-val">Tăng nhiệt độ nguồn nóng $T_1$ thêm $\Delta T$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(22, 'B')"><span class="opt-key">B.</span><span class="opt-val">Tăng đồng thời cả $T_1$ và $T_2$ thêm $\Delta T$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(22, 'C')"><span class="opt-key">C.</span><span class="opt-val">Giảm nhiệt độ nguồn lạnh $T_2$ đi $\Delta T$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(22, 'D')"><span class="opt-key">D.</span><span class="opt-val">Hai phương án tăng $T_1$ và giảm $T_2$ cho hiệu quả như nhau.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-22" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> C</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Tăng $T_1 \to T_1 + \Delta T$ làm hiệu suất tăng thêm $\Delta\eta_A = \dfrac{T_2 \Delta T}{T_1(T_1+\Delta T)}$.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Tăng cả hai thêm $\Delta T$ cho $\eta_B = 1 - \dfrac{T_2+\Delta T}{T_1+\Delta T} < 1 - \dfrac{T_2}{T_1}$ (vì $T_2 < T_1$), làm hiệu suất bị giảm đi.</div><div class="exp-item"><span class="exp-key">C.</span> Đúng. Giảm $T_2 \to T_2 - \Delta T$ làm hiệu suất tăng thêm $\Delta\eta_C = \dfrac{\Delta T}{T_1}$. Vì $T_2 < T_1 + \Delta T$ nên $\Delta\eta_C > \Delta\eta_A$.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Hiệu suất phụ thuộc tỉ số $T_2/T_1$, không tuyến tính theo hiệu $T_1 - T_2$ nên hai phương án không cho hiệu quả bằng nhau.</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-23" data-ans="D">
+      <div class="q-title"><span class="q-no">Câu 23.</span> Một máy làm lạnh hoạt động theo chu trình Carnot ngược thuận nghịch lấy nhiệt lượng $Q_2$ từ buồng lạnh (nhiệt độ $T_2$) và tỏa nhiệt lượng $Q_1$ ra môi trường ngoài (nhiệt độ $T_1 > T_2$). Hệ số làm lạnh $\varepsilon$ của máy được xác định bởi:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(23, 'A')"><span class="opt-key">A.</span><span class="opt-val">$\varepsilon = \dfrac{T_1 - T_2}{T_1}$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(23, 'B')"><span class="opt-key">B.</span><span class="opt-val">$\varepsilon = \dfrac{T_1}{T_1 - T_2}$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(23, 'C')"><span class="opt-key">C.</span><span class="opt-val">$\varepsilon = \dfrac{T_2}{T_1}$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(23, 'D')"><span class="opt-key">D.</span><span class="opt-val">$\varepsilon = \dfrac{T_2}{T_1 - T_2}$.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-23" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> D</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-short">Hệ số làm lạnh là tỉ số giữa nhiệt lượng lấy đi từ buồng lạnh và công tiêu thụ: $\varepsilon = \dfrac{|Q_2|}{|A|} = \dfrac{|Q_2|}{|Q_1| - |Q_2|} = \dfrac{T_2}{T_1 - T_2}$. (Tránh nhầm với hiệu suất động cơ nhiệt $\eta = \dfrac{T_1 - T_2}{T_1}$ ở A hay hệ số bơm nhiệt ở B).</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-24" data-ans="B">
+      <div class="q-title"><span class="q-no">Câu 24.</span> Trong bất đẳng thức Clausius $\oint \dfrac{\delta Q}{T} \le 0$ áp dụng cho một chu trình nhiệt động bất kỳ, đại lượng $T$ ở mẫu số biểu thị:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(24, 'A')"><span class="opt-key">A.</span><span class="opt-val">nhiệt độ trung bình cộng của tác nhân trong suốt chu trình.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(24, 'B')"><span class="opt-key">B.</span><span class="opt-val">nhiệt độ tuyệt đối của nguồn nhiệt trao đổi lượng nhiệt $\delta Q$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(24, 'C')"><span class="opt-key">C.</span><span class="opt-val">nhiệt độ cực đại mà tác nhân đạt được trong cả chu trình.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(24, 'D')"><span class="opt-key">D.</span><span class="opt-val">nhiệt độ tại thời điểm kết thúc quá trình trao đổi nhiệt.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-24" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> B</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Biểu thức tích phân tính theo nhiệt độ tức thời tại từng bước trao đổi nhiệt $\delta Q$, không dùng nhiệt độ trung bình cả chu trình.</div><div class="exp-item"><span class="exp-key">B.</span> Đúng. Trong bất đẳng thức Clausius, $T$ là nhiệt độ tuyệt đối của nguồn nhiệt (hoặc ranh giới) trao đổi lượng nhiệt $\delta Q$ với hệ tại thời điểm xét. Chỉ khi quá trình thuận nghịch thì $T$ mới trùng với nhiệt độ đồng nhất của hệ.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Không lấy một giá trị nhiệt độ cực đại cố định cho toàn bộ tích phân chu trình.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Nhiệt độ có thể biến thiên trong quá trình trao đổi nhiệt nên không thay bằng nhiệt độ cuối.</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-25" data-ans="A">
+      <div class="q-title"><span class="q-no">Câu 25.</span> Khi một hệ chuyển từ trạng thái cân bằng $(1)$ sang trạng thái cân bằng $(2)$ bằng một quá trình <strong>bất thuận nghịch</strong>, độ biến thiên entropy $\Delta S_{12}$ của hệ được tính bằng cách:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(25, 'A')"><span class="opt-key">A.</span><span class="opt-val">chọn một quá trình thuận nghịch bất kỳ nối $(1)$ và $(2)$ để tính $\int_1^2 \frac{\delta Q_{\text{tn}}}{T}$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(25, 'B')"><span class="opt-key">B.</span><span class="opt-val">tính tích phân $\int_1^2 \frac{\delta Q}{T}$ dọc theo chính quá trình bất thuận nghịch đó.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(25, 'C')"><span class="opt-key">C.</span><span class="opt-val">lấy bằng $0$ ngay lập tức nếu hệ được bao bọc cách nhiệt với môi trường.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(25, 'D')"><span class="opt-key">D.</span><span class="opt-val">không thể xác định vì entropy không tồn tại trong quá trình bất thuận nghịch.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-25" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> A</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Đúng. Vì Entropy $S$ là hàm trạng thái nên $\Delta S_{12} = S_2 - S_1$ chỉ phụ thuộc trạng thái đầu và cuối. Ta tưởng tượng một quá trình thuận nghịch bất kỳ nối $(1) \to (2)$ rồi tính $\Delta S_{12} = \int_1^2 \dfrac{\delta Q_{\text{tn}}}{T}$.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Với quá trình bất thuận nghịch, $\Delta S_{12} > \int_1^2 \dfrac{\delta Q_{\text{ktn}}}{T}$, nên tính trực tiếp theo đường bất thuận nghịch sẽ sai.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Cách nhiệt bất thuận nghịch có $\delta Q = 0$ nhưng $\Delta S_{12} > 0$ (ví dụ giãn nở tự do vào chân không).</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Trạng thái đầu $(1)$ và cuối $(2)$ đều cân bằng nên $S_1, S_2$ và hiệu $\Delta S_{12}$ hoàn toàn xác định.</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-26" data-ans="C">
+      <div class="q-title"><span class="q-no">Câu 26.</span> Phát biểu nào sau đây là <strong>đúng</strong> về nguyên lý tăng entropy trong tự nhiên?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(26, 'A')"><span class="opt-key">A.</span><span class="opt-val">Entropy của mọi vật thể trong tự nhiên không bao giờ giảm trong mọi quá trình.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(26, 'B')"><span class="opt-key">B.</span><span class="opt-val">Khi nước đông đặc thành đá, entropy của nước tăng do liên kết bền vững hơn.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(26, 'C')"><span class="opt-key">C.</span><span class="opt-val">Entropy của một hệ cô lập không bao giờ giảm và cực đại ở trạng thái cân bằng.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(26, 'D')"><span class="opt-key">D.</span><span class="opt-val">Nếu một hệ mở có entropy giảm thì entropy môi trường xung quanh cũng phải giảm.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-26" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> C</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Nguyên lý tăng entropy chỉ đúng cho hệ cô lập ($\Delta S_{\text{cô lập}} \ge 0$). Một vật thể không cô lập có thể giảm entropy khi tỏa nhiệt ra môi trường.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Nước đông đặc thành đá tỏa nhiệt ($Q < 0$) và chuyển sang cấu trúc tinh thể trật tự hơn nên entropy của nước giảm ($\Delta S < 0$).</div><div class="exp-item"><span class="exp-key">C.</span> Đúng. Trong hệ cô lập, $\Delta S \ge 0$; các quá trình tự phát làm entropy tăng dần và đạt giá trị cực đại khi hệ tới trạng thái cân bằng nhiệt động.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Để hệ tổng (hệ + môi trường) thỏa mãn $\Delta S_{\text{hệ}} + \Delta S_{\text{mt}} \ge 0$, khi $\Delta S_{\text{hệ}} < 0$ thì entropy môi trường phải tăng lên một lượng lớn hơn hoặc bằng $|\Delta S_{\text{hệ}}|$.</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-27" data-ans="D">
+      <div class="q-title"><span class="q-no">Câu 27.</span> Một nhiệt lượng $Q > 0$ truyền trực tiếp từ nguồn nóng (nhiệt độ không đổi $T_1$) sang nguồn lạnh (nhiệt độ không đổi $T_2 < T_1$) trong một hệ cô lập. Độ biến thiên entropy tổng cộng của hệ hai nguồn nhiệt bằng:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(27, 'A')"><span class="opt-key">A.</span><span class="opt-val">$\Delta S = 0$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(27, 'B')"><span class="opt-key">B.</span><span class="opt-val">$\Delta S = Q\left(\dfrac{1}{T_1} - \dfrac{1}{T_2}\right)$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(27, 'C')"><span class="opt-key">C.</span><span class="opt-val">$\Delta S = \dfrac{2Q}{T_1 + T_2}$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(27, 'D')"><span class="opt-key">D.</span><span class="opt-val">$\Delta S = Q\left(\dfrac{1}{T_2} - \dfrac{1}{T_1}\right)$.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-27" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> D</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-short">Nguồn nóng mất nhiệt $-Q$ nên $\Delta S_1 = -\dfrac{Q}{T_1}$; nguồn lạnh nhận nhiệt $+Q$ nên $\Delta S_2 = +\dfrac{Q}{T_2}$. Tổng độ biến thiên entropy: $\Delta S = \Delta S_1 + \Delta S_2 = Q\left(\dfrac{1}{T_2} - \dfrac{1}{T_1}\right) > 0$ (do $T_2 < T_1$).</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-28" data-ans="A">
+      <div class="q-title"><span class="q-no">Câu 28.</span> Xét một quá trình đoạn nhiệt ($Q = 0$) của khối khí lý tưởng. Phát biểu nào sau đây <strong>đúng</strong>?</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(28, 'A')"><span class="opt-key">A.</span><span class="opt-val">Độ biến thiên entropy bằng $0$ khi thuận nghịch và lớn hơn $0$ khi bất thuận nghịch.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(28, 'B')"><span class="opt-key">B.</span><span class="opt-val">Độ biến thiên entropy luôn bằng $0$ cho cả quá trình thuận nghịch và bất thuận nghịch.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(28, 'C')"><span class="opt-key">C.</span><span class="opt-val">Phương trình Poisson $pV^\gamma = \text{const}$ đúng cho cả hai loại quá trình đoạn nhiệt.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(28, 'D')"><span class="opt-key">D.</span><span class="opt-val">Khi nén đoạn nhiệt bất thuận nghịch đủ nhanh, độ biến thiên entropy có thể nhận giá trị âm.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-28" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> A</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Đúng. Với quá trình đoạn nhiệt ($\delta Q = 0$), bất đẳng thức Clausius cho $dS \ge \dfrac{\delta Q}{T} = 0$: bằng $0$ khi thuận nghịch (đẳng entropy) và lớn hơn $0$ khi bất thuận nghịch.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Công thức $dS = \dfrac{\delta Q}{T}$ chỉ dùng cho quá trình thuận nghịch, không áp dụng được cho đoạn nhiệt bất thuận nghịch.</div><div class="exp-item"><span class="exp-key">C.</span> Sai. Phương trình Poisson $pV^\gamma = \text{const}$ chỉ nghiệm đúng cho quá trình đoạn nhiệt thuận nghịch (chuẩn tĩnh).</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Hệ đoạn nhiệt có $Q = 0$ nên luôn thỏa $\Delta S \ge 0$, không bao giờ có $\Delta S < 0$ dù nén nhanh hay chậm.</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-29" data-ans="C">
+      <div class="q-title"><span class="q-no">Câu 29.</span> Một động cơ hoạt động thuận nghịch theo chu trình hình chữ nhật trên giản đồ $(p, V)$, có nhiệt độ thấp nhất là $T_{\min}$ và cao nhất là $T_{\max}$. So sánh hiệu suất $\eta$ của động cơ này với hiệu suất Carnot $\eta_C = 1 - \dfrac{T_{\min}}{T_{\max}}$:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(29, 'A')"><span class="opt-key">A.</span><span class="opt-val">$\eta = \eta_C$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(29, 'B')"><span class="opt-key">B.</span><span class="opt-val">$\eta > \eta_C$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(29, 'C')"><span class="opt-key">C.</span><span class="opt-val">$\eta < \eta_C$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(29, 'D')"><span class="opt-key">D.</span><span class="opt-val">tùy thuộc số bậc tự do $i$ của khí.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-29" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> C</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-item"><span class="exp-key">A.</span> Sai. Chỉ chu trình Carnot thuận nghịch (nhận toàn bộ nhiệt ở $T_{\max}$ và tỏa toàn bộ nhiệt ở $T_{\min}$) mới đạt hiệu suất $\eta_C$.</div><div class="exp-item"><span class="exp-key">B.</span> Sai. Theo định lý Carnot, không động cơ nhiệt nào làm việc trong khoảng nhiệt độ $[T_{\min}, T_{\max}]$ có hiệu suất lớn hơn $\eta_C$.</div><div class="exp-item"><span class="exp-key">C.</span> Đúng. Trong chu trình chữ nhật (đẳng tích – đẳng áp), nhiệt được nhận ở các nhiệt độ trung gian nhỏ hơn $T_{\max}$ và tỏa ra ở các nhiệt độ trung gian lớn hơn $T_{\min}$, nên luôn có $\eta < \eta_C$.</div><div class="exp-item"><span class="exp-key">D.</span> Sai. Bất đẳng thức $\eta < \eta_C$ luôn đúng với mọi chất khí lý tưởng bất kể số bậc tự do $i$.</div></div>
+      </div>
+    </div>
+    
+
+    <div class="question" id="q-30" data-ans="B">
+      <div class="q-title"><span class="q-no">Câu 30.</span> Một khối khí lý tưởng thực hiện chu trình thuận nghịch gồm 4 giai đoạn: $(1 \to 2)$ nung nóng đẳng tích, $(2 \to 3)$ giãn nở đẳng áp, $(3 \to 4)$ làm lạnh đẳng tích và $(4 \to 1)$ nén đẳng áp. Khối khí <strong>nhận nhiệt lượng dương</strong> ($Q > 0$) ở các giai đoạn:</div>
+      <div class="options">
+        <button type="button" class="opt-btn" data-opt="A" onclick="checkAnswer(30, 'A')"><span class="opt-key">A.</span><span class="opt-val">$(2 \to 3)$ và $(3 \to 4)$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="B" onclick="checkAnswer(30, 'B')"><span class="opt-key">B.</span><span class="opt-val">$(1 \to 2)$ và $(2 \to 3)$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="C" onclick="checkAnswer(30, 'C')"><span class="opt-key">C.</span><span class="opt-val">$(3 \to 4)$ và $(4 \to 1)$.</span><span class="opt-mark"></span></button><button type="button" class="opt-btn" data-opt="D" onclick="checkAnswer(30, 'D')"><span class="opt-key">D.</span><span class="opt-val">$(1 \to 2)$ và $(4 \to 1)$.</span><span class="opt-mark"></span></button>
+      </div>
+      <div class="explanation" id="exp-30" hidden>
+        <div class="exp-ans"><strong>Đáp án đúng:</strong> B</div>
+        <div class="exp-label"><strong>Giải thích:</strong></div>
+        <div class="exp-body"><div class="exp-short">Nung nóng đẳng tích $(1 \to 2)$ có $\Delta T > 0 \Rightarrow Q_{12} = nC_V\Delta T > 0$. Giãn nở đẳng áp $(2 \to 3)$ có $V$ tăng $\Rightarrow T$ tăng $\Rightarrow Q_{23} = nC_P\Delta T > 0$. Hai quá trình còn lại có $\Delta T < 0$ nên khí tỏa nhiệt ($Q < 0$).</div></div>
+      </div>
+    </div>
+    
+  </div>
+
+  <script>
+    const answered = new Map();
+
+    function updateStatus() {
+      let correct = 0;
+      answered.forEach(ok => { if (ok) correct++; });
+      document.getElementById('status').textContent = `Đã làm: ${answered.size}/30 | Đúng: ${correct}`;
+    }
+
+    function checkAnswer(num, chosen) {
+      if (answered.has(num)) return;
+      const card = document.getElementById('q-' + num);
+      const correctAns = card.dataset.ans;
+      const isRight = chosen === correctAns;
+      answered.set(num, isRight);
+
+      const btns = card.querySelectorAll('.opt-btn');
+      btns.forEach(btn => {
+        const opt = btn.dataset.opt;
+        const mark = btn.querySelector('.opt-mark');
+        btn.disabled = true;
+
+        if (opt === correctAns) {
+          btn.classList.add('is-correct');
+          mark.textContent = isRight ? '[Đúng]' : '[Đáp án đúng]';
+        } else if (opt === chosen && !isRight) {
+          btn.classList.add('is-wrong');
+          mark.textContent = '[Sai]';
+        } else {
+          btn.classList.add('is-muted');
+        }
+      });
+
+      document.getElementById('exp-' + num).hidden = false;
+      updateStatus();
+    }
+
+    function resetAll() {
+      answered.clear();
+      document.querySelectorAll('.question').forEach(card => {
+        card.querySelectorAll('.opt-btn').forEach(btn => {
+          btn.disabled = false;
+          btn.classList.remove('is-correct', 'is-wrong', 'is-muted');
+          btn.querySelector('.opt-mark').textContent = '';
+        });
+        card.querySelector('.explanation').hidden = true;
+      });
+      updateStatus();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
